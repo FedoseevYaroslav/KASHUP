@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASHUP CLUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f6f5f1;
+      color: #0b0b0b;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      padding: 0 7%;
+      background: rgba(7, 26, 51, 0.96);
+      backdrop-filter: blur(18px);
+      color: #fff;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      letter-spacing: 11px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: logoAppear 1.1s ease forwards;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+
+    nav a {
+      opacity: .72;
+      transition: .3s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    @keyframes logoAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 34px;
+      border: 1px solid #071a33;
+      background: #071a33;
+      color: #fff;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      transition: .35s ease;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #071a33;
+      transform: translateY(-3px);
+    }
+
+    .btn.white {
+      background: #fff;
+      color: #071a33;
+      border-color: #fff;
+    }
+
+    .btn.white:hover {
+      background: transparent;
+      color: #fff;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 24px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 7% 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "KASHUP";
+      position: absolute;
+      left: 4%;
+      bottom: -5%;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22vw;
+      color: rgba(7, 26, 51, .035);
+      letter-spacing: 16px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .section-label,
+    .hero h1,
+    .hero .slogan,
+    .hero-buttons {
+      opacity: 0;
+      transform: translateY(45px);
+      animation: slideUp 1s ease forwards;
+    }
+
+    .hero .section-label { animation-delay: .35s; }
+    .hero h1 { animation-delay: .55s; }
+    .hero .slogan { animation-delay: .8s; }
+    .hero-buttons { animation-delay: 1.05s; }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(64px, 9vw, 132px);
+      font-weight: 500;
+      line-height: .84;
+      letter-spacing: 4px;
+      color: #071a33;
+    }
+
+    .slogan {
+      margin-top: 32px;
+      max-width: 520px;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .hero-buttons {
+      margin-top: 42px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-photo {
+      height: 650px;
+      background: #e9e6de;
+      overflow: hidden;
+      border-radius: 28px;
+      box-shadow: 0 40px 100px rgba(0,0,0,.12);
+      opacity: 0;
+      transform: scale(.96);
+      animation: photoAppear 1.2s ease forwards .7s;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 1.1s ease;
+    }
+
+    .hero-photo:hover img {
+      transform: scale(1.06);
+    }
+
+    @keyframes photoAppear {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .product-page {
+      min-height: 100vh;
+      padding: 130px 7%;
+      background: #071a33;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 78px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-page::before {
+      content: "01";
+      position: absolute;
+      top: 110px;
+      right: 7%;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 170px;
+      color: rgba(255,255,255,.04);
+    }
+
+    .product-page .section-label {
+      color: rgba(255,255,255,.56);
+    }
+
+    .product-gallery {
+      position: relative;
+    }
+
+    .gallery-main {
+      width: 100%;
+      height: 640px;
+      object-fit: cover;
+      background: rgba(255,255,255,.08);
+      border-radius: 26px;
+      box-shadow: 0 40px 110px rgba(0,0,0,.35);
+      transition: .5s ease;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .thumbs img {
+      width: 100%;
+      height: 88px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: .55;
+      transition: .3s;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+
+    .thumbs img:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      color: rgba(255,255,255,.82);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .product-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(44px, 5vw, 80px);
+      font-weight: 500;
+      line-height: .95;
+      margin-bottom: 20px;
+    }
+
+    .product-quote {
+      display: inline-block;
+      margin: 16px 0 32px;
+      padding-left: 18px;
+      border-left: 3px solid rgba(255,255,255,.35);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(255,255,255,.92);
+    }
+
+    .price-animated {
+      display: inline-flex;
+      align-items: center;
+      padding: 18px 36px;
+      margin-bottom: 34px;
+      background: #fff;
+      color: #071a33;
+      border-radius: 16px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 16px 44px rgba(0,0,0,.28);
+      animation: pricePulse 2.4s infinite;
+    }
+
+    @keyframes pricePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.055);
+      }
+    }
+
+    .divider {
+      width: 130px;
+      height: 1px;
+      background: rgba(255,255,255,.2);
+      margin: 4px 0 36px;
+    }
+
+    .description {
+      font-size: 18px;
+      line-height: 2;
+      color: rgba(255,255,255,.73);
+      max-width: 590px;
+      margin-bottom: 34px;
+    }
+
+    .specs {
+      list-style: none;
+      margin-bottom: 38px;
+      display: grid;
+      gap: 0;
+    }
+
+    .specs li {
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.9);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .specs li span {
+      color: rgba(255,255,255,.48);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .lookbook {
+      padding: 130px 7%;
+      background: #f6f5f1;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 6vw, 96px);
+      font-weight: 500;
+      line-height: .92;
+      margin-bottom: 22px;
+      color: #071a33;
+    }
+
+    .section-subtitle {
+      color: #666;
+      font-size: 18px;
+      margin-bottom: 58px;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .lookbook-card {
+      height: 680px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: #ddd;
+    }
+
+    .lookbook-card.small {
+      height: 520px;
+      margin-top: 80px;
+    }
+
+    .lookbook-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 1s ease;
+    }
+
+    .lookbook-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .lookbook-text {
+      position: absolute;
+      left: 30px;
+      bottom: 30px;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: rgba(7, 26, 51, .42);
+      backdrop-filter: blur(14px);
+      padding: 14px 18px;
+      border-radius: 999px;
+    }
+
+    .for-who {
+      padding: 130px 7%;
+      background: #fff;
+    }
+
+    .who-arrows {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .arrow-btn {
+      width: 54px;
+      height: 54px;
+      border: 1px solid #071a33;
+      border-radius: 50%;
+      background: #fff;
+      color: #071a33;
+      font-size: 25px;
+      cursor: pointer;
+      transition: .35s ease;
+    }
+
+    .arrow-btn:hover {
+      transform: scale(1.12);
+      background: #071a33;
+      color: #fff;
+    }
+
+    .who-grid {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 12px 4px 38px;
+      scroll-behavior: smooth;
+    }
+
+    .who-grid::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .who-grid::-webkit-scrollbar-thumb {
+      background: #071a33;
+    }
+
+    .who-card {
+      min-height: 270px;
+      border: 1px solid #e8e8e8;
+      padding: 36px 28px;
+      background: #fff;
+      transition: .35s ease;
+      cursor: pointer;
+      flex: 0 0 auto;
+      border-radius: 24px;
+    }
+
+    .who-card:nth-child(1) { width: 260px; }
+    .who-card:nth-child(2) { width: 340px; }
+    .who-card:nth-child(3) { width: 430px; }
+    .who-card:nth-child(4) { width: 520px; }
+
+    .who-card:hover,
+    .who-card:active {
+      transform: scale(1.045);
+      box-shadow: 0 30px 80px rgba(0,0,0,.08);
+      z-index: 2;
+    }
+
+    .who-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #071a33;
+    }
+
+    .who-card p {
+      color: #666;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .who-line {
+      margin-top: 28px;
+      height: 1px;
+      background: #071a33;
+      position: relative;
+    }
+
+    .who-line::after {
+      content: "→";
+      position: absolute;
+      right: 0;
+      top: -15px;
+      color: #071a33;
+      font-size: 24px;
+    }
+
+    .cta-slide {
+      min-height: 84vh;
+      padding: 130px 7%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+      background: #f6f5f1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-slide::after {
+      content: "KASHUP CLUB";
+      position: absolute;
+      right: -5%;
+      bottom: -8%;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13vw;
+      color: rgba(7,26,51,.045);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .cta-slide h2 {
+      font-size: clamp(50px, 7vw, 108px);
+      line-height: .9;
+      font-weight: 900;
+      color: #071a33;
+      max-width: 880px;
+      letter-spacing: -2px;
+    }
+
+    .cta-slide p {
+      margin-top: 30px;
+      max-width: 660px;
+      font-size: 21px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .cta-slide em {
+      color: #071a33;
+      font-weight: 900;
+      background: rgba(7,26,51,.08);
+      padding: 0 7px;
+      font-style: italic;
+    }
+
+    .socials {
+      min-height: 68vh;
+      padding: 120px 7%;
+      background: #071a33;
+      color: #fff;
+      text-align: center;
+    }
+
+    .socials .section-label {
+      color: rgba(255,255,255,.55);
+    }
+
+    .socials .section-title {
+      color: #fff;
+    }
+
+    .social-buttons {
+      margin-top: 42px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-buttons a {
+      padding: 18px 38px;
+      border: 1px solid rgba(255,255,255,.4);
+      transition: .35s;
+      border-radius: 999px;
+    }
+
+    .social-buttons a:hover {
+      background: #fff;
+      color: #071a33;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background: #071a33;
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 32px;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: .9s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .product-page,
+      .lookbook-grid,
+      .cta-slide {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo,
+      .gallery-main {
+        height: 540px;
+      }
+
+      .lookbook-card,
+      .lookbook-card.small {
+        height: 520px;
+        margin-top: 0;
+      }
+
+      .cta-slide .btn {
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        height: 68px;
+        padding: 0 5%;
+      }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 6px;
+      }
+
+      nav {
+        gap: 11px;
+        font-size: 9px;
+      }
+
+      .hero,
+      .product-page,
+      .lookbook,
+      .for-who,
+      .cta-slide,
+      .socials {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-photo,
+      .gallery-main {
+        height: 430px;
+      }
+
+      .product-quote {
+        font-size: 25px;
+      }
+
+      .price-animated {
+        font-size: 28px;
+        padding: 16px 28px;
+      }
+
+      .thumbs img {
+        height: 70px;
+      }
+
+      .lookbook-card,
+      .lookbook-card.small {
+        height: 430px;
+      }
+
+      .who-card:nth-child(1),
+      .who-card:nth-child(2),
+      .who-card:nth-child(3),
+      .who-card:nth-child(4) {
+        width: 82vw;
+      }
+
+      .who-card:hover,
+      .who-card:active {
+        transform: scale(1.02);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">KASHUP</div>
+
+    <nav>
+      <a href="#product">Товар</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#forwho">Для кого</a>
+      <a href="#order">Заказать</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="section-label">KASHUP CLUB</div>
+      <h1>FOR THE CLOSED CLUB</h1>
+      <p class="slogan">
+        Minimal accessories for those who build their own legacy.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#product" class="btn">Смотреть товар</a>
+        <a href="#lookbook" class="btn">Lookbook</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="case-1.jpg" alt="KASHUP чехол">
+    </div>
+  </section>
+
+  <section class="product-page" id="product">
+    <div class="product-gallery reveal">
+      <img src="case-1.jpg" class="gallery-main" id="mainPhoto" alt="KASHUP чехол">
+
+      <div class="thumbs">
+        <img src="case-1.jpg" onclick="changePhoto(this.src)" alt="">
+        <img src="case-2.jpg" onclick="changePhoto(this.src)" alt="">
+        <img src="case-3.jpg" onclick="changePhoto(this.src)" alt="">
+        <img src="case-4.jpg" onclick="changePhoto(this.src)" alt="">
+        <img src="case-5.jpg" onclick="changePhoto(this.src)" alt="">
+      </div>
+    </div>
+
+    <div class="product-info reveal">
+      <div class="badge">FIRST DROP · LIMITED</div>
+
+      <div class="section-label">KASHUP CLUB</div>
+
+      <h2 class="product-title">Laptop & Document Sleeve</h2>
+
+      <div class="product-quote">
+        «Твой стиль — твоя репутация.»
+      </div>
+
+      <br>
+
+      <div class="price-animated">8 000 ₽</div>
+
+      <div class="divider"></div>
+
+      <p class="description">
+        Чехол KASHUP для ноутбука и документов — это минималистичный аксессуар
+        в строгом премиальном стиле. Он создан для деловых встреч, учёбы,
+        работы и повседневного использования.
+      </p>
+
+      <ul class="specs">
+        <li><span>01</span> Подходит для ноутбука и документов</li>
+        <li><span>02</span> Мягкая внутренняя отделка</li>
+        <li><span>03</span> Строгий минималистичный дизайн</li>
+        <li><span>04</span> Подходит под деловой образ</li>
+        <li><span>05</span> Коллекция KASHUP CLUB</li>
+      </ul>
+
+      <a href="https://t.me/manager_vladAI" target="_blank" class="btn white">Оформить заказ</a>
+    </div>
+  </section>
+
+  <section class="lookbook" id="lookbook">
+    <div class="section-label reveal">LOOKBOOK</div>
+    <h2 class="section-title reveal">Не просто чехол. Образ.</h2>
+    <p class="section-subtitle reveal">
+      KASHUP создаёт ощущение собранности: на встрече, в дороге, в офисе и в каждом моменте,
+      где детали говорят раньше слов.
+    </p>
+
+    <div class="lookbook-grid">
+      <div class="lookbook-card reveal">
+        <img src="case-4.jpg" alt="KASHUP lookbook">
+        <div class="lookbook-text">Business mood</div>
+      </div>
+
+      <div class="lookbook-card small reveal">
+        <img src="case-5.jpg" alt="KASHUP lookbook">
+        <div class="lookbook-text">Quiet confidence</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="for-who" id="forwho">
+    <div class="section-label reveal">AUDIENCE</div>
+    <h2 class="section-title reveal">Для кого</h2>
+
+    <p class="section-subtitle reveal">
+      Чехол создан для тех, кто выбирает порядок, стиль и собранность в каждой детали.
+    </p>
+
+    <div class="who-wrapper reveal">
+      <div class="who-arrows">
+        <button class="arrow-btn" onclick="scrollWho(-1)">‹</button>
+        <button class="arrow-btn" onclick="scrollWho(1)">›</button>
+      </div>
+
+      <div class="who-grid" id="whoGrid">
+        <div class="who-card">
+          <h3>Для работы</h3>
+          <p>Для тех, кто каждый день носит ноутбук, документы и хочет выглядеть собранно.</p>
+          <div class="who-line"></div>
+        </div>
+
+        <div class="who-card">
+          <h3>Для встреч</h3>
+          <p>Для деловых встреч, офиса, переговоров и образа без лишних деталей.</p>
+          <div class="who-line"></div>
+        </div>
+
+        <div class="who-card">
+          <h3>Для учёбы</h3>
+          <p>Для студентов, которые хотят заменить обычный рюкзак более строгим аксессуаром.</p>
+          <div class="who-line"></div>
+        </div>
+
+        <div class="who-card">
+          <h3>Для стиля</h3>
+          <p>Для тех, кто любит эстетику old money, минимализм и тихую уверенность.</p>
+          <div class="who-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-slide" id="order">
+    <div class="reveal">
+      <h2>Готов носить своё мышление?</h2>
+      <p>
+        Не просто чехол. Это деталь человека, который выбирает
+        <em>статус</em>, <em>дисциплину</em> и <em>движение вперёд</em>.
+      </p>
+    </div>
+
+    <a href="https://t.me/manager_vladAI" target="_blank" class="btn reveal">
+      Заказать
+    </a>
+  </section>
+
+  <section class="socials" id="contacts">
+    <div class="section-label reveal">SOCIALS</div>
+    <h2 class="section-title reveal">Мы в социальных сетях</h2>
+
+    <div class="social-buttons reveal">
+      <a href="https://www.instagram.com/kashup_club/?utm_source=ig_web_button_share_sheet" target="_blank">Instagram</a>
+      <a href="https://t.me/kashup_club" target="_blank">Telegram</a>
+    </div>
+  </section>
+
+  <footer>
+    KASHUP CLUB · EST. 2026
+  </footer>
+
+  <script>
+    const mainPhoto = document.getElementById("mainPhoto");
+
+    function changePhoto(src) {
+      mainPhoto.style.opacity = "0";
+      mainPhoto.style.transform = "scale(.98)";
+
+      setTimeout(() => {
+        mainPhoto.src = src;
+        mainPhoto.style.opacity = "1";
+        mainPhoto.style.transform = "scale(1)";
+      }, 180);
+    }
+
+    function scrollWho(direction) {
+      const grid = document.getElementById("whoGrid");
+
+      grid.scrollBy({
+        left: direction * 390,
+        behavior: "smooth"
+      });
+    }
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (top < windowHeight - 90) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    window.addEventListener("scroll", () => {
+      const heroPhoto = document.querySelector(".hero-photo img");
+      const scrollY = window.scrollY;
+
+      if (heroPhoto && scrollY < window.innerHeight) {
+        heroPhoto.style.transform = `scale(${1 + scrollY / 5000})`;
+      }
+    });
+  </script>
+
+</body>
+</html>
